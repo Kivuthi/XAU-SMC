@@ -1,0 +1,58 @@
+# Data source configuration
+data:
+  source: "csv"  # or 'api'
+  csv_path: "data/raw/gold_prices.csv"
+  api:
+    base_url: "https://api.example.com"
+    endpoint: "/market/gold"
+    api_key: "your_api_key_here"
+    symbols: ["XAUUSD"]
+    timeframe: "1h"
+    start_date: "2020-01-01"
+    end_date: "2023-01-01"
+
+# Feature engineering
+features:
+  sma_windows: [20, 50, 100, 200]
+  rsi_window: 14
+  atr_window: 14
+  ob_lookback: 20  # Lookback period for order blocks
+  fvg_lookback: 5   # Lookback period for fair value gaps
+  
+# Model configuration
+model:
+  name: "xgboost"  # or 'lstm'
+  train_test_split: 0.8
+  validation_split: 0.1
+  sequence_length: 50  # For LSTM
+  hyperparameters:
+    xgboost:
+      n_estimators: 200
+      max_depth: 5
+      learning_rate: 0.01
+    lstm:
+      units: [64, 32]
+      dropout: 0.2
+      epochs: 100
+      batch_size: 32
+
+# Trading parameters
+trading:
+  initial_balance: 10000
+  risk_per_trade: 0.01  # 1% risk per trade
+  take_profit_pct: 0.02  # 2% take profit
+  stop_loss_pct: 0.01    # 1% stop loss
+  max_trades_per_day: 3
+  
+# SMC parameters
+smc:
+  fvg_min_size: 0.0015  # Minimum size for FVG
+  ob_min_strength: 2    # Minimum strength for order blocks
+  mss_confirmation_bars: 3  # Bars to confirm market structure shift
+  ls_lookback: 20       # Lookback for liquidity sweeps
+
+# Logging
+logging:
+  level: "INFO"
+  file: "logs/trading_bot.log"
+  console: true
